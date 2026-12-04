@@ -8,6 +8,17 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 
 ---
 
+# Start Here
+
+| Document | What it covers |
+|---|---|
+| [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
+| [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
+| [ADR template](templates/adr-template.md) | The format I use to record architecture decisions |
+| [Troubleshooting template](templates/troubleshooting-template.md) | The format I use to write up incidents and investigations |
+
+---
+
 # Why this repository exists
 
 Modern platform engineering is not only about deploying Kubernetes clusters or installing tools.
@@ -250,23 +261,18 @@ Exploring cloud-native healthcare systems involving:
 
 ```
 platform-engineering-handbook/
-
 ├── README.md
-│
+├── templates/
+│   ├── adr-template.md
+│   └── troubleshooting-template.md
 └── docs/
-    │
-    ├── gitops/
-    │
-    ├── kubernetes/
-    │
-    ├── observability/
-    │
-    ├── security/
-    │
     ├── architecture/
-    │
-    ├── troubleshooting/
-    │
+    │   └── decisions/        # numbered ADRs
+    ├── gitops/
+    ├── kubernetes/
+    ├── observability/
+    ├── security/
+    ├── troubleshooting/      # common problems guide + incident write-ups
     └── lessons-learned/
 ```
 
