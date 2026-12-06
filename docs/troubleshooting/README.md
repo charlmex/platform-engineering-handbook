@@ -4,6 +4,11 @@ These are problems that come up again and again on Kubernetes and GitOps platfor
 
 Detailed write-ups of specific incidents live in this folder as separate files, using the [troubleshooting template](../../templates/troubleshooting-template.md).
 
+## Incident write-ups
+
+- [ArgoCD app stuck at Unknown: Job "field is immutable"](argocd-job-field-is-immutable.md)
+- [Grafana "no available server": exit 137 that wasn't OOMKilled](grafana-no-available-server-liveness-kills.md)
+
 ## Contents
 
 **Kubernetes workloads**
