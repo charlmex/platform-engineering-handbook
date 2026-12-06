@@ -15,6 +15,7 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 | [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
 | [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
 | [ADR-0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
+| [ADR-0003: Tenant isolation with AppProjects](docs/architecture/decisions/0003-tenant-isolation-with-argocd-appprojects.md) | Why each tenant is split into a platform-owned and a team-owned ArgoCD project, and what that blocks |
 | [ArgoCD Job "field is immutable"](docs/troubleshooting/argocd-job-field-is-immutable.md) | Why a Job managed by ArgoCD should be a Sync hook, and why a hook on its own never runs |
 | [Grafana "no available server"](docs/troubleshooting/grafana-no-available-server-liveness-kills.md) | Exit code 137 that wasn't OOMKilled: liveness probes restarting a starved Grafana |
 | [ADR template](templates/adr-template.md) | The format I use to record architecture decisions |
