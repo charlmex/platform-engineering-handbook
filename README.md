@@ -16,6 +16,7 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 | [Layered cluster security: RBAC, Kyverno and Trivy](docs/security/cluster-security-trivy-kyverno-rbac.md) | How access control, admission policies and continuous vulnerability scanning cover each other's gaps, with rollout lessons and a checklist |
 | [Kubernetes logging with Loki: from Promtail to Alloy](docs/observability/kubernetes-logging-loki-promtail-to-alloy.md) | Promtail's end of life, why Alloy replaces it, how to migrate, and choosing between a DaemonSet and an unprivileged Deployment |
 | [Staying current](docs/staying-current.md) | Where I follow the cloud-native ecosystem (CNCF projects and TAGs, KubeCon, Kubernetes releases) and how that turns into platform work |
+| [Grafana and LLMs](docs/observability/grafana-and-llms.md) | Grafana's three LLM integrations (LLM app plugin, Assistant, MCP server), setup steps, and how to use them without leaking data |
 | [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
 | [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
 | [ADR-0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
