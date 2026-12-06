@@ -13,6 +13,7 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 | Document | What it covers |
 |---|---|
 | [Self-service deployments with ArgoCD](docs/architecture/self-service-deployments-with-argocd.md) | A design guide for letting teams own their releases safely: Keycloak groups, ArgoCD RBAC and AppProject boundaries, with a checklist |
+| [Layered cluster security: RBAC, Kyverno and Trivy](docs/security/cluster-security-trivy-kyverno-rbac.md) | How access control, admission policies and continuous vulnerability scanning cover each other's gaps, with rollout lessons and a checklist |
 | [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
 | [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
 | [ADR-0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
