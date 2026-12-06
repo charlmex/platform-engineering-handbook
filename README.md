@@ -12,6 +12,7 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 
 | Document | What it covers |
 |---|---|
+| [Self-service deployments with ArgoCD](docs/architecture/self-service-deployments-with-argocd.md) | A design guide for letting teams own their releases safely: Keycloak groups, ArgoCD RBAC and AppProject boundaries, with a checklist |
 | [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
 | [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
 | [ADR-0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
@@ -37,6 +38,12 @@ The challenging parts are:
 * Learning from failures.
 
 This handbook captures the **problems, investigations, decisions, and solutions** behind platform engineering work.
+
+It has three kinds of content:
+
+* **Design guides and principles:** platform patterns that other teams can reuse, such as self-service deployments and tenant isolation.
+* **Architecture decisions (ADRs):** what I chose, what I rejected, and why.
+* **Troubleshooting and lessons learned:** real problems from my own projects and from work, with how they were investigated and solved.
 
 ---
 
