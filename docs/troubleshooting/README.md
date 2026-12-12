@@ -8,6 +8,8 @@ Detailed write-ups of specific incidents live in this folder as separate files, 
 
 - [ArgoCD app stuck at Unknown: Job "field is immutable"](argocd-job-field-is-immutable.md)
 - [Grafana "no available server": exit 137 that wasn't OOMKilled](grafana-no-available-server-liveness-kills.md)
+- [Velero backup location "Unavailable": NoSuchBucket after a slow first boot](velero-backup-location-unavailable-nosuchbucket.md)
+- [Keycloak SSO works in the browser, fails everywhere else](keycloak-sso-fails-outside-the-browser.md)
 
 ## Contents
 
