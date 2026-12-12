@@ -23,6 +23,13 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 | [ADR-0003: Tenant isolation with AppProjects](docs/architecture/decisions/0003-tenant-isolation-with-argocd-appprojects.md) | Why each tenant is split into a platform-owned and a team-owned ArgoCD project, and what that blocks |
 | [ArgoCD Job "field is immutable"](docs/troubleshooting/argocd-job-field-is-immutable.md) | Why a Job managed by ArgoCD should be a Sync hook, and why a hook on its own never runs |
 | [Grafana "no available server"](docs/troubleshooting/grafana-no-available-server-liveness-kills.md) | Exit code 137 that wasn't OOMKilled: liveness probes restarting a starved Grafana |
+| [ADR-0004: Secrets with External Secrets Operator](docs/architecture/decisions/0004-secrets-with-external-secrets-operator.md) | Why no secret enters Git, not even encrypted: ESO over SOPS and Sealed Secrets, with one store name in every environment |
+| [ADR-0005: Keyless image signature verification](docs/architecture/decisions/0005-keyless-image-signature-verification.md) | Admitting our own images only if CI signed them from a reviewed branch, with no signing key to protect |
+| [ADR-0006: Backups with Velero and a restore drill](docs/architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md) | Backing up state, not manifests, why SeaweedFS replaced MinIO, and proving restores on every PR |
+| [ADR-0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
+| [Velero location "Unavailable": NoSuchBucket](docs/troubleshooting/velero-backup-location-unavailable-nosuchbucket.md) | A Helm hook that ArgoCD only runs after a successful sync, and backups that silently never happened |
+| [Keycloak SSO fails outside the browser](docs/troubleshooting/keycloak-sso-fails-outside-the-browser.md) | One OIDC issuer for browsers and pods, an unknown scope, and Secure cookies over HTTP on `*.localhost` |
+| [Lesson: deploy the whole platform in CI](docs/lessons-learned/deploy-the-whole-platform-in-ci.md) | The bugs that passed every static check and were only found by deploying the platform end to end |
 | [ADR template](templates/adr-template.md) | The format I use to record architecture decisions |
 | [Troubleshooting template](templates/troubleshooting-template.md) | The format I use to write up incidents and investigations |
 
@@ -227,6 +234,10 @@ This handbook includes experience and patterns around:
 * Loki
 * Vault
 * Kyverno
+* External Secrets Operator
+* Sigstore / cosign
+* Velero
+* Keycloak
 * Falco
 * FHIR / HL7 healthcare platforms
 

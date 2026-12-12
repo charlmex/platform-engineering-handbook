@@ -69,3 +69,5 @@ I chose App-of-Apps over ApplicationSet because with a small number of clusters,
 ## Outcome
 
 _To be filled in after running this for a while._
+
+Update: the "revisit" point came when staging and prod were added. App-of-Apps stayed, and an ApplicationSet now creates one per cluster. See [ADR-0007](0007-environments-as-clusters-with-one-applicationset.md).
