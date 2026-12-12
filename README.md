@@ -8,30 +8,70 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 
 ---
 
+# The projects behind it
+
+Most of the ADRs and write-ups here come from building these repositories. The handbook explains the *why*; the repos show the *how*. Three of them are deployed to a fresh cluster in CI on every change.
+
+| Project | What it is | CI |
+|---|---|---|
+| [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) | A full GitOps platform on kind: ArgoCD, Keycloak SSO, Kyverno and signed images, External Secrets, Prometheus/Loki, Velero, CloudNativePG and an example tenant, across dev, staging and prod | [![validate](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml) |
+| [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) | Multi-team self-service deployments: Keycloak groups mapped to locked-down ArgoCD projects | |
+| [k8s-observability-platform](https://github.com/charlmex/k8s-observability-platform) | Metrics, logs, alerts and dashboards (Prometheus, Grafana, Loki, Alloy) delivered by ArgoCD | [![validate](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml) |
+| [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) | A SNOMED CT / FHIR terminology server for healthcare platforms, hardened and behind Keycloak login | [![validate](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml) |
+
+```mermaid
+flowchart TB
+  hb["Platform Engineering Handbook<br/>the reasoning"]
+  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0007, troubleshooting, CI lesson"]
+  self["argocd-self-service-platform<br/>self-service guide, ADR-0002, ADR-0003"]
+  obs["k8s-observability-platform<br/>Loki and Alloy guide"]
+  snow["Snowstorm-Terminology-Server<br/>healthcare platforms"]
+  hb --- boot
+  hb --- self
+  hb --- obs
+  hb --- snow
+```
+
+---
+
 # Start Here
 
-| Document | What it covers |
+## Architecture decisions
+
+| ADR | Decision |
 |---|---|
-| [Self-service deployments with ArgoCD](docs/architecture/self-service-deployments-with-argocd.md) | A design guide for letting teams own their releases safely: Keycloak groups, ArgoCD RBAC and AppProject boundaries, with a checklist |
+| [0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
+| [0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
+| [0003: Tenant isolation with AppProjects](docs/architecture/decisions/0003-tenant-isolation-with-argocd-appprojects.md) | Why each tenant is split into a platform-owned and a team-owned ArgoCD project, and what that blocks |
+| [0004: Secrets with External Secrets Operator](docs/architecture/decisions/0004-secrets-with-external-secrets-operator.md) | Why no secret enters Git, not even encrypted: ESO over SOPS and Sealed Secrets, with one store name in every environment |
+| [0005: Keyless image signature verification](docs/architecture/decisions/0005-keyless-image-signature-verification.md) | Admitting our own images only if CI signed them from a reviewed branch, with no signing key to protect |
+| [0006: Backups with Velero and a restore drill](docs/architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md) | Backing up state, not manifests, why SeaweedFS replaced MinIO, and proving restores on every PR |
+| [0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
+
+## Design guides
+
+| Guide | What it covers |
+|---|---|
+| [Self-service deployments with ArgoCD](docs/architecture/self-service-deployments-with-argocd.md) | Letting teams own their releases safely: Keycloak groups, ArgoCD RBAC and AppProject boundaries, with a checklist |
 | [Layered cluster security: RBAC, Kyverno and Trivy](docs/security/cluster-security-trivy-kyverno-rbac.md) | How access control, admission policies and continuous vulnerability scanning cover each other's gaps, with rollout lessons and a checklist |
 | [Kubernetes logging with Loki: from Promtail to Alloy](docs/observability/kubernetes-logging-loki-promtail-to-alloy.md) | Promtail's end of life, why Alloy replaces it, how to migrate, and choosing between a DaemonSet and an unprivileged Deployment |
-| [Staying current](docs/staying-current.md) | Where I follow the cloud-native ecosystem (CNCF projects and TAGs, KubeCon, Kubernetes releases) and how that turns into platform work |
 | [Grafana and LLMs](docs/observability/grafana-and-llms.md) | Grafana's three LLM integrations (LLM app plugin, Assistant, MCP server), setup steps, and how to use them without leaking data |
+| [Staying current](docs/staying-current.md) | Where I follow the cloud-native ecosystem (CNCF projects and TAGs, KubeCon, Kubernetes releases) and how that turns into platform work |
+
+## Troubleshooting and lessons learned
+
+| Write-up | What happened |
+|---|---|
 | [Common platform engineering problems](docs/troubleshooting/README.md) | Twelve problems that come up on most Kubernetes and GitOps platforms, with symptom, cause, fix, and reasoning |
-| [ADR-0001: ArgoCD App-of-Apps](docs/architecture/decisions/0001-argocd-app-of-apps.md) | Why cluster add-ons are managed with App-of-Apps instead of CI Helm installs or ApplicationSets |
-| [ADR-0002: Keycloak realm design](docs/architecture/decisions/0002-keycloak-realm-design.md) | One realm with a client per tool, compared with a realm per tool federated to LDAP |
-| [ADR-0003: Tenant isolation with AppProjects](docs/architecture/decisions/0003-tenant-isolation-with-argocd-appprojects.md) | Why each tenant is split into a platform-owned and a team-owned ArgoCD project, and what that blocks |
 | [ArgoCD Job "field is immutable"](docs/troubleshooting/argocd-job-field-is-immutable.md) | Why a Job managed by ArgoCD should be a Sync hook, and why a hook on its own never runs |
 | [Grafana "no available server"](docs/troubleshooting/grafana-no-available-server-liveness-kills.md) | Exit code 137 that wasn't OOMKilled: liveness probes restarting a starved Grafana |
-| [ADR-0004: Secrets with External Secrets Operator](docs/architecture/decisions/0004-secrets-with-external-secrets-operator.md) | Why no secret enters Git, not even encrypted: ESO over SOPS and Sealed Secrets, with one store name in every environment |
-| [ADR-0005: Keyless image signature verification](docs/architecture/decisions/0005-keyless-image-signature-verification.md) | Admitting our own images only if CI signed them from a reviewed branch, with no signing key to protect |
-| [ADR-0006: Backups with Velero and a restore drill](docs/architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md) | Backing up state, not manifests, why SeaweedFS replaced MinIO, and proving restores on every PR |
-| [ADR-0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
 | [Velero location "Unavailable": NoSuchBucket](docs/troubleshooting/velero-backup-location-unavailable-nosuchbucket.md) | A Helm hook that ArgoCD only runs after a successful sync, and backups that silently never happened |
 | [Keycloak SSO fails outside the browser](docs/troubleshooting/keycloak-sso-fails-outside-the-browser.md) | One OIDC issuer for browsers and pods, an unknown scope, and Secure cookies over HTTP on `*.localhost` |
 | [Lesson: deploy the whole platform in CI](docs/lessons-learned/deploy-the-whole-platform-in-ci.md) | The bugs that passed every static check and were only found by deploying the platform end to end |
-| [ADR template](templates/adr-template.md) | The format I use to record architecture decisions |
-| [Troubleshooting template](templates/troubleshooting-template.md) | The format I use to write up incidents and investigations |
+
+## Templates
+
+[ADR template](templates/adr-template.md) and [troubleshooting template](templates/troubleshooting-template.md): the formats I use to record decisions and write up incidents.
 
 ---
 
@@ -59,6 +99,8 @@ It has three kinds of content:
 ---
 
 # Topics Covered
+
+The topics this handbook is growing into. Content so far is listed in [Start Here](#start-here); the other directories are placeholders for what comes next.
 
 ## GitOps
 
@@ -240,46 +282,6 @@ This handbook includes experience and patterns around:
 * Keycloak
 * Falco
 * FHIR / HL7 healthcare platforms
-
----
-
-# Related Projects
-
-This handbook supports and documents concepts used across my platform engineering projects:
-
-## Kubernetes Platform Bootstrap
-
-A GitOps-based Kubernetes platform foundation including:
-
-* ArgoCD
-* Helm
-* Observability
-* Security tooling
-* Secrets management
-* Storage solutions
-
----
-
-## Kubernetes Observability Platform
-
-A monitoring and logging platform using:
-
-* Prometheus
-* Grafana
-* Loki
-* Helm
-* GitOps workflows
-
----
-
-## Healthcare Platform Engineering
-
-Exploring cloud-native healthcare systems involving:
-
-* FHIR interoperability
-* Terminology services
-* Kubernetes-native healthcare workloads
-* Secure data platforms
 
 ---
 
