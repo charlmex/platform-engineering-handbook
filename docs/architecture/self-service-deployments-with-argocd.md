@@ -124,6 +124,8 @@ ArgoCD self-service  ──▶  automated namespace onboarding  ──▶  app t
 
 Each step builds on the boundaries above. A portal that creates apps still needs AppProjects to enforce what those apps can do.
 
+The second step, namespaces, is written up in [Namespace-first self-service with Rancher and ArgoCD](namespace-first-self-service.md): teams create their own namespaces in a Rancher project the platform owns, and ArgoCD is never allowed to.
+
 ## Checklist for your own platform
 
 - [ ] `policy.default` is empty, not `role:readonly`
@@ -140,6 +142,7 @@ Each step builds on the boundaries above. A portal that creates apps still needs
 
 - [ADR-0002: One Keycloak realm with a client per tool](decisions/0002-keycloak-realm-design.md)
 - [ADR-0003: Split each tenant into two ArgoCD AppProjects by owner](decisions/0003-tenant-isolation-with-argocd-appprojects.md)
+- [Namespace-first self-service with Rancher and ArgoCD](namespace-first-self-service.md)
 - [ArgoCD RBAC documentation](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
 - [ArgoCD Projects documentation](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/)
 - [ArgoCD Keycloak integration](https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/keycloak/)
