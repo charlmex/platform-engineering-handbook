@@ -10,13 +10,14 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 
 # The projects behind it
 
-Most of the ADRs and write-ups here come from building these repositories. The handbook explains the *why*; the repos show the *how*. Three of them are deployed to a fresh cluster in CI on every change.
+Most of the ADRs and write-ups here come from building these repositories. The handbook explains the *why*; the repos show the *how*. Four of them are deployed to a fresh cluster in CI on every change.
 
 | Project | What it is | CI |
 |---|---|---|
 | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) | A full GitOps platform on kind: ArgoCD, Keycloak SSO, Kyverno and signed images, External Secrets, Prometheus/Loki, Velero, CloudNativePG and an example tenant, across dev, staging and prod | [![validate](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml) |
 | [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) | Multi-team self-service deployments: Keycloak groups mapped to locked-down ArgoCD projects | |
 | [k8s-observability-platform](https://github.com/charlmex/k8s-observability-platform) | Metrics, logs, alerts and dashboards (Prometheus, Grafana, Loki, Alloy) delivered by ArgoCD | [![validate](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml) |
+| [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab) | Capsule tenants vs vcluster on one shared kind cluster, with CI that proves what each one isolates | [![isolation](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/isolation.yaml/badge.svg)](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/isolation.yaml) |
 | [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) | A SNOMED CT / FHIR terminology server for healthcare platforms, hardened and behind Keycloak login | [![validate](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml) |
 
 ```mermaid
@@ -26,10 +27,12 @@ flowchart TB
   self["argocd-self-service-platform<br/>self-service guide, ADR-0002, ADR-0003"]
   obs["k8s-observability-platform<br/>Loki and Alloy guide"]
   snow["Snowstorm-Terminology-Server<br/>healthcare platforms"]
+  lab["k8s-multi-tenancy-lab<br/>ADR-0009"]
   hb --- boot
   hb --- self
   hb --- obs
   hb --- snow
+  hb --- lab
 ```
 
 ---
@@ -48,6 +51,7 @@ flowchart TB
 | [0006: Backups with Velero and a restore drill](docs/architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md) | Backing up state, not manifests, why SeaweedFS replaced MinIO, and proving restores on every PR |
 | [0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
 | [0008: Rancher for cluster access, next to ArgoCD](docs/architecture/decisions/0008-rancher-for-cluster-access-next-to-argocd.md) | Why teams create their namespaces in Rancher Projects while ArgoCD stays the only deploy path, and what Rancher costs on kind |
+| [0009: One shared cluster per network, with Capsule tenants](docs/architecture/decisions/0009-one-shared-cluster-per-network-with-capsule-tenants.md) | Dev, test and prod as Capsule tenants instead of clusters: what a tenant isolates, what it can't, and why experiments need vcluster and a sandbox cluster (proposed) |
 
 ## Design guides
 
