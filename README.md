@@ -22,7 +22,7 @@ Most of the ADRs and write-ups here come from building these repositories. The h
 ```mermaid
 flowchart TB
   hb["Platform Engineering Handbook<br/>the reasoning"]
-  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0007, troubleshooting, CI lesson"]
+  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0008, troubleshooting, CI lesson"]
   self["argocd-self-service-platform<br/>self-service guide, ADR-0002, ADR-0003"]
   obs["k8s-observability-platform<br/>Loki and Alloy guide"]
   snow["Snowstorm-Terminology-Server<br/>healthcare platforms"]
@@ -47,6 +47,7 @@ flowchart TB
 | [0005: Keyless image signature verification](docs/architecture/decisions/0005-keyless-image-signature-verification.md) | Admitting our own images only if CI signed them from a reviewed branch, with no signing key to protect |
 | [0006: Backups with Velero and a restore drill](docs/architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md) | Backing up state, not manifests, why SeaweedFS replaced MinIO, and proving restores on every PR |
 | [0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
+| [0008: Rancher for cluster access, next to ArgoCD](docs/architecture/decisions/0008-rancher-for-cluster-access-next-to-argocd.md) | Why teams create their namespaces in Rancher Projects while ArgoCD stays the only deploy path, and what Rancher costs on kind |
 
 ## Design guides
 
