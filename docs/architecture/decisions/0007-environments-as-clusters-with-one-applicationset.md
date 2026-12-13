@@ -74,7 +74,7 @@ Clusters are registered with `argocd cluster add`, not committed, because the cl
 
 **It keeps what ADR-0001 got right.** The child Applications didn't change shape, as ADR-0001 predicted. Sync waves and the Application health check work inside each `platform-<env>` exactly as before.
 
-**Prove what you can't run.** CI renders and validates dev, staging and prod on every PR (`helm lint`, kubeconform, kube-linter), then deploys dev to kind through the same root → ApplicationSet → platform-dev chain that master uses. Staging and prod are never deployed in CI, but a broken overlay can't merge.
+**Prove what you can't run.** CI renders and validates dev, staging and prod on every PR (`helm lint`, kubeconform, kube-linter), then deploys dev to kind through the same root → ApplicationSet → platform-dev chain that main uses. Staging and prod are never deployed in CI, but a broken overlay can't merge.
 
 ## Consequences
 
