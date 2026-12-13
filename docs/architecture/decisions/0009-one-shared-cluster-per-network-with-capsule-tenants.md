@@ -2,20 +2,20 @@
 
 | | |
 |---|---|
-| **Status** | Proposed. Revisits the first question of [ADR-0007](0007-environments-as-clusters-with-one-applicationset.md) (environments as clusters) for a different constraint: two networks and new hardware |
+| **Status** | Proposed. Revisits the first question of [ADR-0007](0007-environments-as-clusters-with-one-applicationset.md) (environments as clusters) for a different constraint: the same environments in two separate networks |
 | **Date** | 2026-12-13 |
 | **Area** | Architecture / Kubernetes / Security |
 | **Related code** | [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab): Capsule tenants and vclusters on one kind cluster, with CI that checks what each one isolates |
 
 ## Context
 
-At work we are moving to new hardware, which means building every cluster again. Today each environment is its own cluster: dev, test and prod. We run two separate networks and each one has the same three environments, so that is six clusters to upgrade, patch, back up, monitor and keep in line with each other.
+This ADR works through a scenario that comes up whenever clusters are about to be rebuilt, for example on new hardware. Each environment is its own cluster: dev, test and prod. There are two separate networks, and each one has the same three environments. That is six clusters to upgrade, patch, back up, monitor and keep in line with each other.
 
-The lead platform engineer proposes one big cluster per network, two in total. Dev, test and prod become [Capsule](https://projectcapsule.dev) tenants inside it instead of clusters.
+The obvious way to cut that is one big cluster per network, two in total. Dev, test and prod become [Capsule](https://projectcapsule.dev) tenants inside it instead of clusters.
 
-The dev clusters had a second job that never appeared on a diagram. They were where we tried things: a new operator, a CRD upgrade, a different ingress controller, a Kubernetes upgrade, a tool we were evaluating. If it went wrong, only dev broke. The question I had was whether a Capsule tenant can still be that place.
+Dev clusters usually have a second job that never appears on a diagram. They are where people try things: a new operator, a CRD upgrade, a different ingress controller, a Kubernetes upgrade, a tool under evaluation. If it goes wrong, only dev breaks. The question here is whether a Capsule tenant can still be that place.
 
-[ADR-0007](0007-environments-as-clusters-with-one-applicationset.md) answered "namespace or cluster?" for my own platform and chose clusters, because tools that install CRDs and webhooks can't be upgraded per environment on a shared cluster. That reasoning hasn't changed. What changed is the cost on the other side: six clusters across two networks, not three in one.
+[ADR-0007](0007-environments-as-clusters-with-one-applicationset.md) answered "namespace or cluster?" for my own platform and chose clusters, because tools that install CRDs and webhooks can't be upgraded per environment on a shared cluster. That reasoning still holds. What differs here is the cost on the other side: six clusters across two networks, not three in one.
 
 ## Problem
 
@@ -48,14 +48,14 @@ The lab tests every row of this table in CI.
 
 ### Option A: Keep three clusters per network (six in total)
 
-- How it works: what we have today, rebuilt on the new hardware.
+- How it works: the current setup, rebuilt as it is.
 - Pros: the strongest isolation. Upgrades go dev → test → prod. Experiments can't reach prod.
 - Cons: six control planes, six sets of add-ons, six upgrades each time. Dev and test clusters sit mostly idle. Keeping two networks' worth of identical environments in line is most of the platform team's time.
 
 ### Option B: One cluster per network, environments as Capsule tenants, nothing else
 
-- How it works: the lead's proposal as it stands.
-- Pros: two clusters instead of six. Better use of the new hardware. One place per network for GitOps, monitoring and backups.
+- How it works: Capsule tenants replace the environment clusters, and nothing else changes.
+- Pros: two clusters instead of six. Better use of the hardware. One place per network for GitOps, monitoring and backups.
 - Cons: everything in the "❌" rows above. A new operator for dev is installed for prod too. A bad webhook from an experiment blocks prod deploys, which the lab reproduces. Every Kubernetes upgrade is a prod upgrade, with nowhere to rehearse it. Dev loses its role as the place to break things.
 
 ### Option C: One cluster per network with Capsule tenants, plus vclusters for experiments and a small sandbox cluster
@@ -83,9 +83,9 @@ Proposed: **Option C.**
 
 ## Why
 
-**Capsule is good at the part it does.** It replaces the per-environment isolation we got from separate clusters for everything namespaced: who can do what, how much they can use, where their pods run and who they can talk to. The lab checks each of these. That covers what dev, test and prod need to *run* side by side.
+**Capsule is good at the part it does.** It replaces the per-environment isolation that separate clusters gave for everything namespaced: who can do what, how much they can use, where their pods run and who they can talk to. The lab checks each of these. That covers what dev, test and prod need to *run* side by side.
 
-**What made dev valuable was its control plane, not its namespaces.** The experiments we used the dev clusters for were almost all cluster-scoped: an operator and its CRDs, a webhook, an ingress controller, an upgrade. Capsule doesn't isolate any of those, and nothing that works with namespaces can. Option B removes the place where those were tried. Writing that down is the main reason for this ADR.
+**What made dev valuable was its control plane, not its namespaces.** The experiments a dev cluster is used for are mostly cluster-scoped: an operator and its CRDs, a webhook, an ingress controller, an upgrade. Capsule doesn't isolate any of those, and nothing that works with namespaces can. Option B removes the place where those were tried. Writing that down is the main reason for this ADR.
 
 **vcluster puts the control plane back, at a namespace's cost.** A vcluster is an API server and a syncer running as pods in a namespace. CRDs, operators and webhooks installed in it exist only in it, and the lab shows a broken webhook in one vcluster leaving the host and another vcluster unaffected. Because its pods are synced into a namespace of the dev tenant, Capsule still applies the dev quota, the nonprod node pool and the network policy to everything the experiment runs. So it's isolated from prod in both directions.
 
