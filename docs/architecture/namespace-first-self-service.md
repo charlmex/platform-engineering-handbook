@@ -119,9 +119,9 @@ Two Rancher settings matter as much as the role:
 
 **Projects applied from Git get an owner unless you say otherwise.** Rancher makes the creator of a project its owner. When the creator is whoever ran `kubectl apply` or the GitOps controller, that's a surprise owner. Annotate projects with `field.cattle.io/no-creator-rbac: "true"`.
 
-**The first deploy fails, on purpose.** A team that writes its Application before creating the namespace gets a failed sync ("namespace not found", or with `CreateNamespace=true`, the admission policy's message telling them to create it in Rancher). Say so in onboarding docs, so nobody "fixes" it by loosening the AppProject.
+**The first deploy fails, on purpose.** A team that writes its Application before creating the namespace gets a failed sync because the namespace doesn't exist. Adding `CreateNamespace=true` doesn't help: ArgoCD refuses it with "resource :Namespace is not permitted in project data", and if the AppProject were ever loosened, the admission policy refuses it with a message that says to create the namespace in Rancher. Say so in onboarding docs, so nobody "fixes" it by loosening the AppProject.
 
-**Rancher is heavy.** On a laptop kind cluster it roughly doubles the memory of a Keycloak plus ArgoCD setup and adds about ten minutes to start. In the reference implementation the core flow is tested on every push with the namespace created by kubectl, exactly as Rancher creates it, and a separate workflow repeats the whole thing through a real Rancher: log in through Keycloak's login form, create the namespace, deploy.
+**Rancher is a big moving part.** It runs its own webhook, Fleet and a stack of controllers, and on a kind cluster it is most of the memory. In CI the end-to-end test takes about 6 minutes with Rancher against 3 without. In the reference implementation the core flow is tested on every push with the namespace created by kubectl, exactly as Rancher creates it, and a separate workflow repeats the whole thing through a real Rancher: log in through Keycloak's login form, create the namespace, deploy.
 
 ## When this pattern doesn't fit
 
