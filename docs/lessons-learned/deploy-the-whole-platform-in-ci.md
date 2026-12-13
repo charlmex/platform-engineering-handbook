@@ -18,7 +18,7 @@ Every pull request on the platform repo runs two kinds of checks.
 
 **A full deploy to a fresh kind cluster**, which only starts once the static checks pass. A whole run takes about 10 to 18 minutes:
 
-- create the cluster and install ArgoCD with `kind-up.sh`, pointed at the PR's commit, through the same root → ApplicationSet → app-of-apps chain that master uses
+- create the cluster and install ArgoCD with `kind-up.sh`, pointed at the PR's commit, through the same root → ApplicationSet → app-of-apps chain that main uses
 - wait for every Application to be Synced and Healthy
 - smoke tests: ingress routes, policy denials, an unsigned image refused, an ExternalSecret Ready
 - real Keycloak logins to every UI, checking the role each user gets
@@ -50,7 +50,7 @@ Every one of these passed render, lint, schema validation and policy tests.
 
 **Print what you saw when a check fails.** The first versions of the SSO and backup checks only reported failure. Adding Velero's error lines and the page a login ended on turned each later failure into a diagnosis instead of a re-run.
 
-**Fresh clusters hide upgrade bugs.** CI always starts from nothing. The Job "field is immutable" error only happens when a resource already exists. A fresh-cluster pipeline is necessary, but it isn't the whole story: an upgrade test, deploying master first and then the PR on top, would have caught that one too. That is the next improvement.
+**Fresh clusters hide upgrade bugs.** CI always starts from nothing. The Job "field is immutable" error only happens when a resource already exists. A fresh-cluster pipeline is necessary, but it isn't the whole story: an upgrade test, deploying main first and then the PR on top, would have caught that one too. That is the next improvement.
 
 ## The cost
 

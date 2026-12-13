@@ -10,14 +10,14 @@ The goal is to capture real-world experiences around Kubernetes, GitOps, cloud i
 
 # The projects behind it
 
-Most of the ADRs and write-ups here come from building these repositories. The handbook explains the *why*; the repos show the *how*. Four of them are deployed to a fresh cluster in CI on every change.
+Most of the ADRs and write-ups here come from building these repositories. The handbook explains the *why*; the repos show the *how*. Each of them is deployed to a fresh kind cluster in CI on every change.
 
 | Project | What it is | CI |
 |---|---|---|
 | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) | A full GitOps platform on kind: ArgoCD, Keycloak SSO, Kyverno and signed images, External Secrets, Prometheus/Loki, Velero, CloudNativePG and an example tenant, across dev, staging and prod | [![validate](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml) |
-| [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) | Multi-team self-service deployments: Keycloak groups mapped to locked-down ArgoCD projects | |
+| [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) | Multi-team self-service deployments: Keycloak groups mapped to locked-down ArgoCD projects | [![validate](https://github.com/charlmex/argocd-self-service-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/argocd-self-service-platform/actions/workflows/validate.yaml) |
 | [k8s-observability-platform](https://github.com/charlmex/k8s-observability-platform) | Metrics, logs, alerts and dashboards (Prometheus, Grafana, Loki, Alloy) delivered by ArgoCD | [![validate](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml) |
-| [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab) | Capsule tenants vs vcluster on one shared kind cluster, with CI that proves what each one isolates | [![isolation](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/isolation.yaml/badge.svg)](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/isolation.yaml) |
+| [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab) | A step-by-step tutorial: Capsule tenants on one shared kind cluster, team members deploying apps and Helm charts into their own namespaces, and vcluster for what tenants can't isolate. CI runs every command as written | [![tutorial](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/tutorial.yaml/badge.svg)](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/tutorial.yaml) |
 | [Snowstorm-Terminology-Server](https://github.com/charlmex/Snowstorm-Terminology-Server) | A SNOMED CT / FHIR terminology server for healthcare platforms, hardened and behind Keycloak login | [![validate](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/Snowstorm-Terminology-Server/actions/workflows/validate.yaml) |
 
 ```mermaid
