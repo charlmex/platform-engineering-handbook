@@ -60,6 +60,7 @@ flowchart TB
 | [Self-service deployments with ArgoCD](docs/architecture/self-service-deployments-with-argocd.md) | Letting teams own their releases safely: Keycloak groups, ArgoCD RBAC and AppProject boundaries, with a checklist |
 | [Namespace-first self-service with Rancher and ArgoCD](docs/architecture/namespace-first-self-service.md) | Teams create their own namespaces in Rancher projects, ArgoCD never does, and an admission policy ties the two together: why admins shouldn't create namespaces either |
 | [Layered cluster security: RBAC, Kyverno and Trivy](docs/security/cluster-security-trivy-kyverno-rbac.md) | How access control, admission policies and continuous vulnerability scanning cover each other's gaps, with rollout lessons and a checklist |
+| [Mapping platform controls to IEC 81001-5-1](docs/security/iec-81001-5-1-control-mapping.md) | Which health software security lifecycle activities (and ISO 27001 controls) the platform repos already produce evidence for, and an honest, ranked list of the gaps |
 | [Kubernetes logging with Loki: from Promtail to Alloy](docs/observability/kubernetes-logging-loki-promtail-to-alloy.md) | Promtail's end of life, why Alloy replaces it, how to migrate, and choosing between a DaemonSet and an unprivileged Deployment |
 | [Grafana and LLMs](docs/observability/grafana-and-llms.md) | Grafana's three LLM integrations (LLM app plugin, Assistant, MCP server), setup steps, and how to use them without leaking data |
 | [Staying current](docs/staying-current.md) | Where I follow the cloud-native ecosystem (CNCF projects and TAGs, KubeCon, Kubernetes releases) and how that turns into platform work |
@@ -182,6 +183,7 @@ Topics include:
 * Image scanning
 * Runtime security
 * Supply chain security
+* Medical device and health software security (IEC 81001-5-1)
 * Secure platform design
 
 Directory:
