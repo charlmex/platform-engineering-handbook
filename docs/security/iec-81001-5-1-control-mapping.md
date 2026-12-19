@@ -132,13 +132,13 @@ IEC 81001-5-1 is about the **product's** lifecycle. ISO 27001 is about the **org
 | ISO 27001:2022 Annex A control | Evidence | Status |
 |---|---|---|
 | 5.15 Access control, 5.16 Identity management, 5.18 Access rights | Keycloak groups mapped to ArgoCD, Grafana and Rancher roles; realm defined in Git | **Covered** |
-| 5.17 Authentication information | Client secrets from the secret store via External Secrets, never in Git | **Covered** |
+| 5.17 Authentication information | Client secrets from the secret store via External Secrets, never in Git; on dev, generated inside OpenBao and readable only through per-consumer policies, with one-hour database logins for tenants ([ADR-0010](../architecture/decisions/0010-openbao-as-the-secret-manager.md)) | **Covered** |
 | 8.2 Privileged access rights | No day-to-day cluster-admin; documented break-glass logins | **Partial**: break-glass use isn't logged centrally yet |
 | 8.5 Secure authentication | OIDC SSO for every UI | **Partial**: no MFA policy in the realm |
 | 8.8 Management of technical vulnerabilities | Trivy Operator, CVE alert, Renovate | **Partial**: no patch SLA |
 | 8.9 Configuration management | GitOps, pinned versions, drift alerts | **Covered** |
 | 8.13 Information backup | Velero and CloudNativePG Barman backups, restore drill on every PR ([ADR-0006](../architecture/decisions/0006-backups-with-velero-and-a-restore-drill.md)) | **Covered** |
-| 8.15 Logging, 8.16 Monitoring activities | Loki and Alloy for logs, Prometheus and Alertmanager | **Partial**: no Kubernetes API audit log shipped, alerts unrouted |
+| 8.15 Logging, 8.16 Monitoring activities | Loki and Alloy for logs, Prometheus and Alertmanager; every secret read and refusal in OpenBao's audit log, in Loki | **Partial**: no Kubernetes API audit log shipped, alerts unrouted |
 | 8.20 Network security, 8.22 Segregation of networks | NetworkPolicies (Snowstorm), Capsule tenants ([ADR-0009](../architecture/decisions/0009-one-shared-cluster-per-network-with-capsule-tenants.md)) | **Partial**: no default-deny across the platform |
 | 8.24 Use of cryptography | Keyless signing, mTLS between CloudNativePG and its backup plugin | **Partial**: real TLS certificates on ingress still to do |
 | 8.25 Secure development life cycle, 8.29 Security testing | CI gates and negative tests, as in clause 5 above | **Covered** |

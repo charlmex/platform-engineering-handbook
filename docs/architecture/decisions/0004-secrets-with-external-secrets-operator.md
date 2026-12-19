@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Accepted |
+| **Status** | Accepted. Dev store replaced by OpenBao in [ADR-0010](0010-openbao-as-the-secret-manager.md) |
 | **Date** | 2026-12-05 |
 | **Area** | GitOps / Security |
 | **Related code** | [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap): `base/secrets/`, `scripts/kind-up.sh`, [PR 6](https://github.com/charlmex/k8s-platform-bootstrap/pull/6) |
@@ -71,3 +71,5 @@ Rotation also becomes an operational task instead of a Git task. Change the valu
 ## Outcome
 
 Every secret on the platform now comes through this path: Grafana, Velero and SeaweedFS credentials, Keycloak's admin, client and demo user secrets, ArgoCD's OIDC secret and the tenant's Postgres backup credentials. CI checks on every PR that the `grafana-admin` ExternalSecret becomes Ready on a fresh kind cluster. The AWS stores for staging and prod are rendered and validated, but not yet run against a real account.
+
+**Update, 2026-12-19:** the dev store is no longer a namespace. It is OpenBao, running in the cluster, which generates the values itself, gives each consumer its own policy, logs every read, and hands tenants one-hour database logins with their own role instead of access to the shared store. The ExternalSecrets didn't change. See [ADR-0010](0010-openbao-as-the-secret-manager.md).
