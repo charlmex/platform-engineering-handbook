@@ -112,7 +112,7 @@ Delivery has three parts that are often confused:
 | Part | Options and when to pick them |
 |---|---|
 | **CNI** | **Cilium** (eBPF, network policy at L3 to L7, observability with Hubble, can replace kube-proxy) is the modern default. **Calico** is mature, widely supported and strong on policy. The **cloud's own CNI** (AWS VPC CNI, Azure CNI) when pods must have VPC addresses. |
-| **Ingress and gateways** | Use the **Gateway API** for new work: it is the successor to Ingress, with separate roles for platform and app teams. **Traefik**, **Envoy Gateway**, **Cilium**, **Istio** and **NGINX Gateway Fabric** implement it. Note that the community **ingress-nginx** controller was retired in March 2026, so plan a move if you still run it. |
+| **Ingress and gateways** | Use the **Gateway API** for new work: it is the successor to Ingress, with separate roles for platform and app teams. **Traefik**, **Envoy Gateway**, **Cilium**, **Istio** and **NGINX Gateway Fabric** implement it. Note that the community **ingress-nginx** controller was retired in March 2026 and gets no more releases or security fixes, so plan a move if you still run it. |
 | **Certificates and DNS** | **cert-manager** with Let's Encrypt or an internal CA. **external-dns** to create DNS records from Services and routes. |
 | **Service mesh** | Only when you need mTLS between every service, traffic shifting or per-request telemetry, and can staff it. **Istio ambient mode** removes the sidecars and most of the cost. **Linkerd** is the simpler option. **Cilium** covers a lot of mesh features without a mesh. |
 | **Network policy** | Default-deny per namespace, with allow rules shipped in the team's chart. Enforce that every namespace has one with admission policy. |
@@ -167,7 +167,7 @@ Security works in depth, at three points in a workload's life:
 | Part | Options and when to pick them |
 |---|---|
 | **Block and file volumes** | The **cloud's CSI driver** (EBS, Azure Disk, Persistent Disk) in the cloud. **Rook-Ceph** for serious on-prem storage with a team to run it. **Longhorn** for simpler on-prem and edge. **OpenEBS** for local NVMe performance. |
-| **Object storage** | The cloud's (**S3**, Blob, GCS) if you can. In-cluster, **SeaweedFS**, **Garage** or **Ceph RGW**. MinIO's community edition has been cut back hard since 2025, which is worth checking before you depend on it. |
+| **Object storage** | The cloud's (**S3**, Blob, GCS) if you can. In-cluster, **SeaweedFS**, **Garage** or **Ceph RGW**. MinIO removed the admin console from its community edition in mid-2025 and put the open-source project into maintenance mode in December 2025, so check its status before you depend on it. |
 | **Databases** | A **managed database** (RDS, Cloud SQL, Azure Database) is the right default for most teams. In-cluster, use an **operator**: **CloudNativePG** for PostgreSQL, the Percona or MariaDB operators, and **Strimzi** for Kafka. Never a hand-written StatefulSet for production data. |
 | **Self-service** | Crossplane compositions or operator CRDs, so a database is a resource in the team's repo. |
 
@@ -186,7 +186,7 @@ Security works in depth, at three points in a workload's life:
 | **Metrics** | **Prometheus** (through kube-prometheus-stack) is the standard. For long-term, multi-cluster storage, **Thanos**, **Grafana Mimir** or **VictoriaMetrics** (the simplest to run at scale). |
 | **Logs** | **Loki** for cheap, label-indexed logs that sit next to Prometheus in Grafana. **Elasticsearch / OpenSearch** when people need full-text search across everything. **VictoriaLogs** as a newer, efficient option. |
 | **Traces** | **OpenTelemetry** to instrument and collect, and **Tempo** or **Jaeger** to store. |
-| **Collection** | **Grafana Alloy** or the **OpenTelemetry Collector** as one agent for every signal. Promtail reached end of life in 2026. |
+| **Collection** | **Grafana Alloy** or the **OpenTelemetry Collector** as one agent for every signal. Promtail reached end of life on 2 March 2026. |
 | **Dashboards and alerts** | **Grafana** and **Alertmanager**, with dashboards and alert rules shipped as code. |
 | **Hosted** | **Grafana Cloud**, **Datadog**, **New Relic** or **Dynatrace** when the team is small and money is cheaper than people. Watch the per-host and per-GB pricing as you grow. |
 

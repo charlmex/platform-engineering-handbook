@@ -68,7 +68,7 @@ A platform starts ageing the day it's built. Kubernetes ships three minor versio
 
 * **Automate version bumps.** Renovate opens pull requests for charts, images, actions and Terraform providers. CI deploys the whole platform with the change, so a bump is tested before it's merged.
 * **Upgrade clusters on a calendar.** At least twice a year, dev first, then staging, then prod, with the same runbook each time. Check for removed APIs before each upgrade (kubent, Pluto).
-* **Track the ecosystem.** End-of-life announcements like Promtail's, ingress-nginx's retirement, and licence changes such as Vault's and MinIO's come with warning. Read the release notes ([staying current](../staying-current.md)).
+* **Track the ecosystem.** End-of-life announcements (Promtail, ingress-nginx), licence changes (Terraform and Vault moving to the BSL in 2023) and projects going into maintenance mode (MinIO's community edition) usually come with months of warning. Read the release notes ([staying current](../staying-current.md)).
 * **Make every component replaceable.** Keep the contract with teams stable (the store name in an ExternalSecret, the chart values) so the backend can change underneath.
 
 ## Reliability: SLOs, on-call and incidents
