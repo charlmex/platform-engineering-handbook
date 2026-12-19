@@ -10,6 +10,7 @@ Detailed write-ups of specific incidents live in this folder as separate files, 
 - [Grafana "no available server": exit 137 that wasn't OOMKilled](grafana-no-available-server-liveness-kills.md)
 - [Velero backup location "Unavailable": NoSuchBucket after a slow first boot](velero-backup-location-unavailable-nosuchbucket.md)
 - [Keycloak SSO works in the browser, fails everywhere else](keycloak-sso-fails-outside-the-browser.md)
+- [OpenBao self-initialization split the Raft cluster: three healthy one-node clusters](openbao-self-init-split-raft-cluster.md)
 
 ## Contents
 

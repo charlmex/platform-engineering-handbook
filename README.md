@@ -14,7 +14,7 @@ Most of the ADRs and write-ups here come from building these repositories. The h
 
 | Project | What it is | CI |
 |---|---|---|
-| [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) | A full GitOps platform on kind: ArgoCD, Keycloak SSO, Kyverno and signed images, External Secrets, Prometheus/Loki, Velero, CloudNativePG and an example tenant, across dev, staging and prod | [![validate](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml) |
+| [k8s-platform-bootstrap](https://github.com/charlmex/k8s-platform-bootstrap) | A full GitOps platform on kind: ArgoCD, Keycloak SSO, Kyverno and signed images, External Secrets with OpenBao (HA Raft, auto-unseal, dynamic database credentials, audit log), Prometheus/Loki, Velero, CloudNativePG and an example tenant, across dev, staging and prod | [![validate](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-platform-bootstrap/actions/workflows/validate.yaml) |
 | [argocd-self-service-platform](https://github.com/charlmex/argocd-self-service-platform) | Multi-team self-service deployments: Keycloak groups mapped to locked-down ArgoCD projects | [![validate](https://github.com/charlmex/argocd-self-service-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/argocd-self-service-platform/actions/workflows/validate.yaml) |
 | [k8s-observability-platform](https://github.com/charlmex/k8s-observability-platform) | Metrics, logs, alerts and dashboards (Prometheus, Grafana, Loki, Alloy) delivered by ArgoCD | [![validate](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml/badge.svg)](https://github.com/charlmex/k8s-observability-platform/actions/workflows/validate.yaml) |
 | [k8s-multi-tenancy-lab](https://github.com/charlmex/k8s-multi-tenancy-lab) | A step-by-step tutorial: Capsule tenants on one shared kind cluster, team members deploying apps and Helm charts into their own namespaces, and vcluster for what tenants can't isolate. CI runs every command as written | [![tutorial](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/tutorial.yaml/badge.svg)](https://github.com/charlmex/k8s-multi-tenancy-lab/actions/workflows/tutorial.yaml) |
@@ -23,7 +23,7 @@ Most of the ADRs and write-ups here come from building these repositories. The h
 ```mermaid
 flowchart TB
   hb["Platform Engineering Handbook<br/>the reasoning"]
-  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0008, troubleshooting, CI lesson"]
+  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0008, ADR-0010, troubleshooting, CI lesson"]
   self["argocd-self-service-platform<br/>self-service guide, ADR-0002, ADR-0003"]
   obs["k8s-observability-platform<br/>Loki and Alloy guide"]
   snow["Snowstorm-Terminology-Server<br/>healthcare platforms"]
@@ -52,6 +52,7 @@ flowchart TB
 | [0007: Environments as clusters, one ApplicationSet](docs/architecture/decisions/0007-environments-as-clusters-with-one-applicationset.md) | Why environments are clusters, not namespaces, and how one definition deploys dev, staging and prod |
 | [0008: Rancher for cluster access, next to ArgoCD](docs/architecture/decisions/0008-rancher-for-cluster-access-next-to-argocd.md) | Why teams create their namespaces in Rancher Projects while ArgoCD stays the only deploy path, and what Rancher costs on kind |
 | [0009: One shared cluster per network, with Capsule tenants](docs/architecture/decisions/0009-one-shared-cluster-per-network-with-capsule-tenants.md) | Dev, test and prod as Capsule tenants instead of clusters: what a tenant isolates, what it can't, and why experiments need vcluster and a sandbox cluster (proposed) |
+| [0010: OpenBao as the secret manager](docs/architecture/decisions/0010-openbao-as-the-secret-manager.md) | Why OpenBao over Vault and a Kubernetes namespace: a secret manager that configures itself from git, per-consumer policies, an audit log and one-hour database logins for tenants |
 
 ## Design guides
 
