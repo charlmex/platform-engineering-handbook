@@ -39,6 +39,19 @@ flowchart TB
 
 # Start Here
 
+## The platform guide
+
+The big picture the rest of the handbook fits into: what a Kubernetes platform is made of, how the parts fit together, who it serves, and how to build and run one.
+
+| Chapter | What it covers |
+|---|---|
+| [The Kubernetes platform, layer by layer](docs/platform/README.md) | Overview, the whole platform in one diagram, and where each layer is built in my repos |
+| [1. The layers](docs/platform/01-the-layers.md) | Twelve layers from infrastructure to the developer interface: each one's job, what good looks like, tools and alternatives, and when to pick each |
+| [2. How the layers knit together](docs/platform/02-how-the-layers-fit-together.md) | One identity, Git as the source of truth, policy at admission and observability everywhere, and one service's journey through every layer |
+| [3. Who uses the platform](docs/platform/03-users-and-enablement.md) | The platform's customers, the interfaces they use, and golden paths, docs, onboarding, support and metrics that make teams independent |
+| [4. Kinds of platforms](docs/platform/04-platform-types.md) | From managed PaaS to multi-tenant clusters, cluster-per-team, portals, regulated, edge and ML platforms, and which fits which team |
+| [5. Building and running it as a product](docs/platform/05-building-and-running.md) | The thinnest viable platform and the order to build it in, team shape, ownership, upgrades, SLOs, cost and deprecations |
+
 ## Architecture decisions
 
 | ADR | Decision |
@@ -98,8 +111,9 @@ The challenging parts are:
 
 This handbook captures the **problems, investigations, decisions, and solutions** behind platform engineering work.
 
-It has three kinds of content:
+It has four kinds of content:
 
+* **The platform guide:** the whole platform, layer by layer, and the people and teams it serves.
 * **Design guides and principles:** platform patterns that other teams can reuse, such as self-service deployments and tenant isolation.
 * **Architecture decisions (ADRs):** what I chose, what I rejected, and why.
 * **Troubleshooting and lessons learned:** real problems from my own projects and from work, with how they were investigated and solved.
@@ -303,6 +317,7 @@ platform-engineering-handbook/
 │   ├── adr-template.md
 │   └── troubleshooting-template.md
 └── docs/
+    ├── platform/             # the platform guide, layer by layer
     ├── architecture/
     │   └── decisions/        # numbered ADRs
     ├── gitops/
