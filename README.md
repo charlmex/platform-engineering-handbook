@@ -66,6 +66,7 @@ The big picture the rest of the handbook fits into: what a Kubernetes platform i
 | [0008: Rancher for cluster access, next to ArgoCD](docs/architecture/decisions/0008-rancher-for-cluster-access-next-to-argocd.md) | Why teams create their namespaces in Rancher Projects while ArgoCD stays the only deploy path, and what Rancher costs on kind |
 | [0009: One shared cluster per network, with Capsule tenants](docs/architecture/decisions/0009-one-shared-cluster-per-network-with-capsule-tenants.md) | Dev, test and prod as Capsule tenants instead of clusters: what a tenant isolates, what it can't, and why experiments need vcluster and a sandbox cluster (proposed) |
 | [0010: OpenBao as the secret manager](docs/architecture/decisions/0010-openbao-as-the-secret-manager.md) | Why OpenBao over Vault and a Kubernetes namespace: a secret manager that configures itself from git, per-consumer policies, an audit log and one-hour database logins for tenants |
+| [0011: AI assistant guard rails](docs/architecture/decisions/0011-ai-assistant-guardrails.md) | An LLM assistant with MCP tools for Kubernetes, Grafana and Outline: read-only identities, changes only through git, every tool call in Loki, and the model chosen by what data may leave the network |
 
 ## Design guides
 
