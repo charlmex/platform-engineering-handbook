@@ -146,6 +146,8 @@ Grafana's docs say the built-in **Editor** role is the easy way to make most too
 2. **Add the LLM app plugin** once you know which in-Grafana features you want, with a provider your data rules allow, and install it through Helm values so it's in Git.
 3. **Consider the Assistant** if you're on Grafana Cloud or already connected to it, and your data can go there.
 
+That first step is what the bootstrap platform's AI assistant add-on does: mcp-grafana as a Viewer service account with `--disable-write`, called from Open WebUI next to a read-only Kubernetes MCP server, with every tool call logged to Loki. The reasoning is in [ADR-0011](../architecture/decisions/0011-ai-assistant-guardrails.md), the setup in [docs/ai-assistant.md](https://github.com/charlmex/k8s-platform-bootstrap/blob/main/docs/ai-assistant.md).
+
 ## Sources
 
 - [LLM app plugin for Grafana](https://grafana.com/grafana/plugins/grafana-llm-app/) and its [installation page](https://grafana.com/grafana/plugins/grafana-llm-app/installation/)
