@@ -76,6 +76,7 @@ The big picture the rest of the handbook fits into: what a Kubernetes platform i
 | [Layered cluster security: RBAC, Kyverno and Trivy](docs/security/cluster-security-trivy-kyverno-rbac.md) | How access control, admission policies and continuous vulnerability scanning cover each other's gaps, with rollout lessons and a checklist |
 | [Mapping platform controls to IEC 81001-5-1](docs/security/iec-81001-5-1-control-mapping.md) | Which health software security lifecycle activities (and ISO 27001 controls) the platform repos already produce evidence for, and an honest, ranked list of the gaps |
 | [Kubernetes logging with Loki: from Promtail to Alloy](docs/observability/kubernetes-logging-loki-promtail-to-alloy.md) | Promtail's end of life, why Alloy replaces it, how to migrate, and choosing between a DaemonSet and an unprivileged Deployment |
+| [Ask an LLM about SNOMED CT](https://github.com/charlmex/Snowstorm-Terminology-Server/blob/main/docs/llm-local-lab.md) | A local lab where a chat model answers terminology questions by calling Snowstorm through an MCP server and Open WebUI, and why the tool definitions alone ruled out free LLM tiers |
 | [Grafana and LLMs](docs/observability/grafana-and-llms.md) | Grafana's three LLM integrations (LLM app plugin, Assistant, MCP server), setup steps, and how to use them without leaking data |
 | [Staying current](docs/staying-current.md) | Where I follow the cloud-native ecosystem (CNCF projects and TAGs, KubeCon, Kubernetes releases) and how that turns into platform work |
 
