@@ -91,3 +91,5 @@ The add-on stays generic: Kubernetes, Grafana and Outline are tools every platfo
 ## Outcome (fill in later)
 
 To fill in after the assistant has been used in real incidents: did it shorten the time to find the cause? Which tools did people use, and which never? Did anyone hit a case where read-only stopped them from doing something they needed?
+
+**First evidence (December 2026, dev cluster).** Asked "are any pods not running or restarting often?" on an overloaded laptop cluster, Claude Opus 5.5 listed pods and events through the Kubernetes server, was refused the node's stats (the ClusterRole leaves out `nodes/proxy`), switched to Prometheus through the Grafana server, and traced a dozen restarting pods, Keycloak and Kyverno among them, to one CPU-starved node. It said what it couldn't confirm and what to do, and changed nothing. The refusal and the fallback are the guard rails working as decided above: a read-only identity narrows what the model sees without stopping it from being useful. Screenshots: [What it looks like](https://github.com/charlmex/k8s-platform-bootstrap/blob/main/docs/ai-assistant.md#what-it-looks-like) in k8s-platform-bootstrap.
