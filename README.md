@@ -23,7 +23,7 @@ Most of the ADRs and write-ups here come from building these repositories. The h
 ```mermaid
 flowchart TB
   hb["Platform Engineering Handbook<br/>the reasoning"]
-  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0008, ADR-0010, ADR-0012, troubleshooting, CI lesson"]
+  boot["k8s-platform-bootstrap<br/>ADR-0001 to 0008, ADR-0010, ADR-0012, ADR-0013, troubleshooting, CI lesson"]
   self["argocd-self-service-platform<br/>self-service guide, ADR-0002, ADR-0003"]
   obs["k8s-observability-platform<br/>Loki and Alloy guide"]
   snow["Snowstorm-Terminology-Server<br/>healthcare platforms"]
@@ -68,6 +68,7 @@ The big picture the rest of the handbook fits into: what a Kubernetes platform i
 | [0010: OpenBao as the secret manager](docs/architecture/decisions/0010-openbao-as-the-secret-manager.md) | Why OpenBao over Vault and a Kubernetes namespace: a secret manager that configures itself from git, per-consumer policies, an audit log and one-hour database logins for tenants |
 | [0011: AI assistant guard rails](docs/architecture/decisions/0011-ai-assistant-guardrails.md) | An LLM assistant with MCP tools for Kubernetes, Grafana and Outline: read-only identities, changes only through git, every tool call in Loki, and the model chosen by what data may leave the network |
 | [0012: Production readiness of the bootstrap platform](docs/architecture/decisions/0012-production-readiness-of-the-bootstrap-platform.md) | What is already production-grade, what isn't (Keycloak start-dev, OpenBao's key in a Secret, TLS, DNS, storage, HA, restores, upgrades, kind-only assumptions), and closing the gaps with a prod overlay (proposed) |
+| [0013: Adoption model, platform repo and app repos](docs/architecture/decisions/0013-adoption-model-platform-repo-and-app-repos.md) | How an organisation adopts the platform: its own platform repo, the start-up script as day 0 only, tools as toggled components, upstream tagged releases, and app teams in their own repos behind an onboarding request (proposed) |
 
 ## Design guides
 
